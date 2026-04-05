@@ -14,7 +14,7 @@ const Navbar: React.FC = () => {
   const { role, setRole } = useApp();
   const [theme, setTheme] = React.useState("dark");
 
-  const name = localStorage.getItem("name") || "User";
+  const name = localStorage.getItem("name") || "Deepak";
   const greeting = getGreeting();
 
   return (
