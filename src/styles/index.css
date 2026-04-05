@@ -7,6 +7,24 @@
   --accent1:#7c3aed; /* violet */
   --accent2:#8b5cf6; /* lighter violet */
   --glass:rgba(255,255,255,0.03);
+  --glass-hover: rgba(255,255,255,0.06);
+  --text: #e6eef8;
+  --text-muted: #9aa6b2;
+  --border: rgba(25,40,60,0.5);
+}
+
+/* Light theme overrides */
+[data-theme="light"]{
+  --bg: #f7fafc;
+  --panel: #ffffff;
+  --muted: #6b7280;
+  --accent1: #6d28d9;
+  --accent2: #8b5cf6;
+  --glass: rgba(2,6,23,0.04);
+  --glass-hover: rgba(2,6,23,0.06);
+  --text: #0f1724;
+  --text-muted: #475569;
+  --border: rgba(15,23,42,0.06);
 }
 
 html, body, #root {
@@ -14,7 +32,9 @@ html, body, #root {
 }
 
 body {
-  @apply bg-[color:var(--bg)] text-gray-200 antialiased;
+  @apply antialiased;
+  background: var(--bg);
+  color: var(--text);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
 }
 
@@ -22,24 +42,34 @@ body {
 
 .card-base {
   background: var(--panel);
-  border: 1px solid rgba(25,40,60,0.5);
+  border: 1px solid var(--border);
   border-radius: 16px;
-  box-shadow: 0 6px 18px rgba(4,6,11,0.6) inset;
+  box-shadow: 0 6px 18px rgba(4,6,11,0.06) inset;
 }
 
 .rounded-2xl { border-radius: 16px; }
 
 .input-glass{
-  background: rgba(255,255,255,0.02);
-  border: 1px solid rgba(255,255,255,0.03);
+  background: var(--glass);
+  border: 1px solid var(--border);
+  color: var(--text);
 }
+
+.bg-glass { background: var(--glass); }
+.hover-glass:hover { background: var(--glass-hover); }
+
+.bg-root { background: var(--bg); }
+.bg-panel { background: var(--panel); }
+.text-muted { color: var(--text-muted); }
+.text-foreground { color: var(--text); }
+.border-soft { border: 1px solid var(--border); }
 
 .muted { color: var(--muted); }
 
 .pill-badge { padding: 6px 10px; border-radius: 9999px; font-weight:600; font-size:12px }
 
-/* small transitions */
-* { transition: all .12s ease-in-out; }
+/* small transitions: use utility classes instead of global rule to avoid repaint/flicker */
+.ux-transition { transition: all .12s ease-in-out; }
 
 @keyframes fadeIn {
   from {
@@ -51,3 +81,53 @@ body {
     transform: translateY(0);
   }
 }
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Modal helper to minimize repaints */
+.modal-panel {
+  will-change: transform, opacity;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Lightweight modal card (no heavy shadows) */
+.modal-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: none;
+  contain: paint;
+}
+
+/* Dropdown / select theming (applies to native select and option lists) */
+select,
+select.input-glass {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.5rem;
+}
+
+select:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+option {
+  background: var(--panel);
+  color: var(--text);
+}
+
+/* Remove default browser arrow appearance for consistency when using appearance-none */
+select.appearance-none::-ms-expand { display: none; }

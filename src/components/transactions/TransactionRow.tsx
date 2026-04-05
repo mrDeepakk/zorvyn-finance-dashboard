@@ -19,7 +19,7 @@ const TransactionRow: React.FC<Props> = ({ t, onEdit }) => {
     <div className="p-4 mb-3 bg-white/5 rounded-xl hover:bg-white/10 transition-all duration-200">
 
       {/* 🔥 MAIN CONTAINER */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-foreground">
 
         {/* LEFT */}
         <div className="flex items-center gap-3 min-w-0">
@@ -37,10 +37,10 @@ const TransactionRow: React.FC<Props> = ({ t, onEdit }) => {
 
           {/* Info */}
           <div className="min-w-0">
-            <p className="text-white font-medium truncate">
+            <p className="font-medium truncate">
               {t.title}
             </p>
-            <p className="text-sm text-gray-400 truncate">
+            <p className="text-sm text-muted truncate">
               {t.category} •{" "}
               {new Date(t.date).toLocaleDateString()}
             </p>
@@ -51,13 +51,7 @@ const TransactionRow: React.FC<Props> = ({ t, onEdit }) => {
         <div className="flex items-center justify-between sm:justify-end gap-3 flex-wrap">
 
           {/* Badge */}
-          <span
-            className={`text-xs px-2 py-1 rounded-full whitespace-nowrap ${
-              isIncome
-                ? "bg-green-500/10 text-green-400"
-                : "bg-red-500/10 text-red-400"
-            }`}
-          >
+          <span className={`text-xs px-2 py-1 rounded-full whitespace-nowrap ${ isIncome ? "bg-green-500/10 text-green-400" : "bg-red-500/10 text-red-400" }`}>
             {isIncome ? "INCOME" : "EXPENSE"}
           </span>
 
@@ -71,18 +65,20 @@ const TransactionRow: React.FC<Props> = ({ t, onEdit }) => {
           </span>
 
           {/* Actions */}
-          {role === "admin" && (
+          {role.toLocaleLowerCase() === "admin" && (
             <div className="flex gap-2">
               <button
                 onClick={() => onEdit?.(t)}
-                className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition cursor-pointer"
+                className="w-8 h-8 rounded-full flex items-center justify-center transition cursor-pointer"
+                style={{ background: 'var(--glass)' }}
               >
                 <Pencil size={17} />
               </button>
 
               <button
                 onClick={() => setConfirmOpen(true)}
-                className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-red-400 hover:bg-red-500/10 transition cursor-pointer"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-red-400 transition cursor-pointer"
+                style={{ background: 'var(--glass)' }}
               >
                 <Trash size={17} />
               </button>

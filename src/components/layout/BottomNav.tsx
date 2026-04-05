@@ -3,13 +3,13 @@ import { LayoutDashboard, Receipt, Lightbulb } from "lucide-react";
 
 const BottomNav = () => {
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-[#04060b] border-t border-white/10 flex justify-around py-2 md:hidden">
+    <div className="fixed bottom-0 left-0 right-0 z-50 bg-root border-t border-soft flex justify-around py-2 md:hidden">
       
       <NavLink
         to="/"
-        className={({ isActive }) =>
+          className={({ isActive }) =>
           `flex flex-col items-center text-xs ${
-            isActive ? "text-purple-400" : "text-gray-400"
+            isActive ? "text-purple-400" : "text-muted"
           }`
         }
       >
@@ -19,9 +19,9 @@ const BottomNav = () => {
 
       <NavLink
         to="/transactions"
-        className={({ isActive }) =>
+          className={({ isActive }) =>
           `flex flex-col items-center text-xs ${
-            isActive ? "text-purple-400" : "text-gray-400"
+            isActive ? "text-purple-400" : "text-muted"
           }`
         }
       >
@@ -31,9 +31,9 @@ const BottomNav = () => {
 
       <NavLink
         to="/insights"
-        className={({ isActive }) =>
+          className={({ isActive }) =>
           `flex flex-col items-center text-xs ${
-            isActive ? "text-purple-400" : "text-gray-400"
+            isActive ? "text-purple-400" : "text-muted"
           }`
         }
       >

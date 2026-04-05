@@ -24,10 +24,10 @@ const Insights: React.FC = () => {
 
       {/* HEADER */}
       <div>
-        <h2 className="text-2xl font-bold text-white">
+        <h2 className="text-2xl font-bold text-foreground">
           Financial Insights
         </h2>
-        <p className="text-gray-400 text-sm">
+        <p className="text-muted text-sm">
           Patterns and observations from your data
         </p>
       </div>
@@ -36,14 +36,14 @@ const Insights: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
         {/* Top Category */}
-        <div className="bg-[#071226] p-5 rounded-2xl border border-[#162033]">
-          <p className="text-xs text-gray-400 mb-2">
+        <div className="card-base p-5 rounded-2xl">
+          <p className="text-xs text-muted mb-2">
             TOP SPENDING CATEGORY
           </p>
-          <h3 className="text-lg font-semibold text-white">
+          <h3 className="text-lg font-semibold text-foreground">
             {top?.category || "—"}
           </h3>
-          <p className="text-gray-400 text-sm mt-1">
+          <p className="text-muted text-sm mt-1">
             {top
               ? `${formatCurrency(Math.abs(top.amount))} spent`
               : "No data"}
@@ -51,14 +51,14 @@ const Insights: React.FC = () => {
         </div>
 
         {/* Savings Rate */}
-        <div className="bg-[#071226] p-5 rounded-2xl border border-[#162033]">
-          <p className="text-xs text-gray-400 mb-2">
+        <div className="card-base p-5 rounded-2xl">
+          <p className="text-xs text-muted mb-2">
             SAVINGS RATE
           </p>
           <h3 className="text-lg font-semibold text-green-400">
             {totals.savingsRate}%
           </h3>
-          <p className="text-gray-400 text-sm mt-1">
+          <p className="text-muted text-sm mt-1">
             {totals.savingsRate > 20
               ? "Healthy savings habit"
               : "Needs improvement"}
@@ -66,8 +66,8 @@ const Insights: React.FC = () => {
         </div>
 
         {/* MoM */}
-        <div className="bg-[#071226] p-5 rounded-2xl border border-[#162033]">
-          <p className="text-xs text-gray-400 mb-2">
+        <div className="card-base p-5 rounded-2xl">
+          <p className="text-xs text-muted mb-2">
             MONTH-ON-MONTH EXPENSE
           </p>
           <h3
@@ -78,7 +78,7 @@ const Insights: React.FC = () => {
             {momChange > 0 ? "+" : ""}
             {momChange}%
           </h3>
-          <p className="text-gray-400 text-sm mt-1">
+          <p className="text-muted text-sm mt-1">
             Compared to previous month
           </p>
         </div>
@@ -87,17 +87,17 @@ const Insights: React.FC = () => {
       {/* SECOND ROW */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
-        <div className="bg-[#071226] p-5 rounded-2xl border border-[#162033]">
-          <p className="text-xs text-gray-400 mb-2">
+        <div className="card-base p-5 rounded-2xl">
+          <p className="text-xs text-muted mb-2">
             NET SAVINGS
           </p>
-          <h3 className="text-xl font-bold text-white">
+          <h3 className="text-xl font-bold text-foreground">
             {formatCurrency(netSavings)}
           </h3>
         </div>
 
-        <div className="bg-[#071226] p-5 rounded-2xl border border-[#162033]">
-          <p className="text-xs text-gray-400 mb-2">
+        <div className="card-base p-5 rounded-2xl">
+          <p className="text-xs text-muted mb-2">
             TOTAL INCOME
           </p>
           <h3 className="text-lg font-semibold text-green-400">
@@ -105,8 +105,8 @@ const Insights: React.FC = () => {
           </h3>
         </div>
 
-        <div className="bg-[#071226] p-5 rounded-2xl border border-[#162033]">
-          <p className="text-xs text-gray-400 mb-2">
+        <div className="card-base p-5 rounded-2xl">
+          <p className="text-xs text-muted mb-2">
             TOTAL EXPENSE
           </p>
           <h3 className="text-lg font-semibold text-red-400">

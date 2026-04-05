@@ -12,6 +12,7 @@ import Insights from "./pages/Insights";
 import NotFound from "./pages/NotFound";
 
 import { AppProvider } from "./context/AppContext";
+import { ThemeProvider } from "./context/ThemeContext";
 
 const App: React.FC = () => {
   useEffect(() => {
@@ -22,9 +23,10 @@ const App: React.FC = () => {
 
   return (
     <AppProvider>
+      <ThemeProvider>
       <BrowserRouter>
         {/* Add bottom padding for mobile */}
-        <div className="flex bg-[#04060b] h-screen overflow-hidden pb-16 md:pb-0">
+        <div className="flex bg-root h-screen overflow-hidden pb-16 md:pb-0">
 
           {/* Sidebar (desktop only) */}
           <Sidebar />
@@ -46,7 +48,8 @@ const App: React.FC = () => {
           {/* Mobile Bottom Nav */}
           <BottomNav />
         </div>
-      </BrowserRouter>
+        </BrowserRouter>
+      </ThemeProvider>
     </AppProvider>
   );
 };

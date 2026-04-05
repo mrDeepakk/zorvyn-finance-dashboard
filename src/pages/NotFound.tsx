@@ -15,14 +15,14 @@ const NotFound: React.FC = () => {
         </h1>
 
         {/* Title */}
-        <h2 className="mt-4 text-xl sm:text-2xl font-semibold text-white">
+        <h2 className="mt-4 text-xl sm:text-2xl font-semibold">
           Page Not Found
         </h2>
 
         {/* Description */}
-        <p className="mt-2 text-gray-400 text-sm">
-          Oops! The page you're looking for doesn't exist or has been moved.
-        </p>
+          <p className="mt-2 text-muted text-sm">
+            The page you're looking for doesn't exist.
+          </p>
 
         {/* Illustration (optional emoji) */}
         <div className="mt-6 text-5xl animate-bounce">
@@ -35,7 +35,7 @@ const NotFound: React.FC = () => {
           className="
             mt-6 px-5 py-2.5 rounded-full 
             bg-gradient-to-r from-violet-600 to-purple-500 
-            text-white text-sm font-medium
+           text-sm font-medium
             shadow-[0_0_20px_rgba(139,92,246,0.5)]
             hover:scale-105 transition-all duration-200
           "

@@ -27,9 +27,9 @@ const CustomTooltip = ({ active, payload }: any) => {
   const percent = ((value / data.total) * 100).toFixed(1);
 
   return (
-    <div className="bg-[#020617] border border-[#1e293b] px-3 py-2 rounded-lg shadow-lg text-xs z-9999">
-      <p className="text-white font-medium">{name}</p>
-      <p className="text-gray-300">
+    <div style={{ background: 'var(--panel)', border: '1px solid var(--border)' }} className="px-3 py-2 rounded-lg shadow-lg text-xs z-9999">
+      <p className="font-medium text-foreground">{name}</p>
+      <p className="text-muted text-foreground">
         ₹{value.toLocaleString()} ({percent}%)
       </p>
     </div>
@@ -59,28 +59,26 @@ const CategoryChart: React.FC<{ data: Transaction[] }> = ({ data }) => {
   }));
 
   return (
-    <div className="h-full bg-[#071226] p-4 sm:p-5 rounded-2xl border border-[#162033] flex flex-col justify-between">
+    <div className="h-full card-base p-4 sm:p-5 flex flex-col justify-between">
       
       {/* Header */}
       <div>
-        <h3 className="text-white font-semibold text-lg">
-          Spending Breakdown
-        </h3>
-        <p className="text-gray-400 text-sm">By category</p>
+        <h3 className="font-semibold text-lg text-foreground">Spending Breakdown</h3>
+        <p className="text-muted text-sm">By category</p>
       </div>
 
       {/* Chart */}
       <div className="relative h-44 sm:h-52">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
-            <Pie
+              <Pie
               data={chartData}
               dataKey="value"
               nameKey="name"
               innerRadius={55}
               outerRadius={80}
               paddingAngle={3}
-              stroke="#020617"
+                stroke="var(--panel)"
             >
               {chartData.map((_, i) => (
                 <Cell key={i} fill={COLORS[i % COLORS.length]} />
@@ -97,17 +95,15 @@ const CategoryChart: React.FC<{ data: Transaction[] }> = ({ data }) => {
 
         {/* Center Label */}
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-          <p className="text-gray-400 text-xs">Total</p>
-          <p className="text-white font-semibold text-lg">
-            ₹{total.toLocaleString()}
-          </p>
+          <p className="text-muted text-xs">Total</p>
+          <p className="font-semibold text-lg text-foreground">₹{total.toLocaleString()}</p>
         </div>
       </div>
 
       {/* Legend */}
       <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs mt-3">
         {chartData.map((item, i) => (
-          <div key={i} className="flex items-center gap-2 text-gray-400">
+          <div key={i} className="flex items-center gap-2 text-muted">
             <span
               className="w-2.5 h-2.5 rounded-full"
               style={{ background: COLORS[i % COLORS.length] }}

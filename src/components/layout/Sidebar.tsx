@@ -11,15 +11,10 @@ const Item: React.FC<{
   <NavLink
     to={to}
     className={({ isActive }) =>
-      `flex items-center gap-3 px-3 py-2 rounded-lg transition-all
-      ${
-        isActive
-          ? "bg-gradient-to-r from-[#5b21b6] to-[#7c3aed] text-white shadow-md"
-          : "text-gray-300 hover:bg-white/5"
-      }`
+      `flex items-center gap-3 px-3 py-2 rounded-lg transition-all ${isActive ? "bg-gradient-to-r from-[#5b21b6] to-[#7c3aed] text-white shadow-md" : "text-muted hover:brightness-105"}`
     }
   >
-    <span className="w-8 h-8 rounded-md bg-white/5 flex items-center justify-center">
+    <span className="w-8 h-8 rounded-md flex items-center justify-center" style={{ background: 'var(--glass)' }}>
       {icon}
     </span>
     <span className="font-medium">{label}</span>
@@ -35,7 +30,7 @@ const Sidebar: React.FC = () => {
   const { role } = useApp();
   console.log(role)
   return (
-    <aside className="hidden md:flex md:flex-col md:fixed md:inset-y-0 md:left-0 md:top-0 md:h-screen w-64 xl:w-60 bg-[linear-gradient(180deg,#040712,rgba(7,10,22,0.6))] p-5 text-gray-300 justify-between border-r border-white/5 z-20">
+    <aside className="hidden md:flex md:flex-col md:fixed md:inset-y-0 md:left-0 md:top-0 md:h-screen w-64 xl:w-60 bg-panel p-5 text-muted justify-between border-r border-soft z-20">
       {/* Top */}
       <div>
         {/* Logo */}
@@ -54,10 +49,10 @@ const Sidebar: React.FC = () => {
 
           {/* Text */}
           <div>
-            <h3 className="text-white font-semibold text-lg tracking-wide">
+            <h3 className="font-semibold text-lg tracking-wide">
               Zorvyn
             </h3>
-            <p className="text-xs text-gray-400 tracking-[0.2em]">
+            <p className="text-xs text-muted tracking-[0.2em]">
               FINTECH
             </p>
           </div>
@@ -86,10 +81,10 @@ const Sidebar: React.FC = () => {
       {/* Bottom */}
       <div>
         <div className="flex items-center mb-4">
-          <div className="mb-3 text-sm text-gray-400">ROLE :</div>
-          <p className="ml-1.5 mb-2.5">{role}</p>
+          <div className="mb-3 text-sm text-muted">ROLE :</div>
+          <p className="ml-1.5 mb-2.5 capitalize">{role}</p>
         </div>
-        <div className="bg-white/5 p-3 rounded-lg flex items-center justify-between">
+        <div className="p-3 rounded-lg flex items-center justify-between" style={{ background: 'var(--glass)' }}>
           <div className="flex items-center gap-3">
             <div className="bg-yellow-500 w-8 h-8 rounded-md flex items-center justify-center">
               👑
@@ -99,9 +94,9 @@ const Sidebar: React.FC = () => {
               onClick={()=>{
                 window.open('https://github.com/mrdeepakk', '_blank');
               }}
-              className="text-white cursor-pointer hover:underline">
-                <div className="font-medium">{name}</div></button>
-              <div className="text-xs text-gray-400">
+              className=" cursor-pointer hover:underline">
+                <div className="text-sm tracking-wide text-foreground">{name}</div></button>
+              <div className="text-xs text-muted">
                 {role.toLocaleLowerCase()==="admin"?"You have full access":"Only you can View"}
               </div>
             </div>

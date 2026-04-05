@@ -18,23 +18,15 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null;
 
   return (
-    <div className="bg-[#020617]/95 border border-white/10 px-4 py-3 rounded-lg text-xs shadow-lg backdrop-blur-md">
-      <p className="text-gray-400 mb-2">{label}</p>
+    <div style={{ background: 'var(--panel)', border: '1px solid var(--border)' }} className="px-4 py-3 rounded-lg text-xs shadow-lg backdrop-blur-md">
+      <p className="text-muted mb-2">{label}</p>
 
       {payload.map((p: any) => (
         <div key={p.dataKey} className="flex justify-between gap-6">
-          <span
-            className={
-              p.dataKey === "income"
-                ? "text-emerald-400"
-                : "text-rose-400"
-            }
-          >
+          <span className={p.dataKey === "income" ? "text-emerald-400" : "text-rose-400"}>
             {p.dataKey}
           </span>
-          <span className="text-white font-medium">
-            {formatCurrency(p.value)}
-          </span>
+          <span className="font-medium">{formatCurrency(p.value)}</span>
         </div>
       ))}
     </div>
@@ -84,7 +76,7 @@ const BalanceChart: React.FC<{ data: Transaction[] }> = ({ data }) => {
   // ✅ EMPTY STATE
   if (!chartData.length) {
     return (
-      <div className="h-full flex items-center justify-center text-gray-400">
+      <div className="h-full flex items-center justify-center text-muted">
         No data available
       </div>
     );
@@ -92,16 +84,12 @@ const BalanceChart: React.FC<{ data: Transaction[] }> = ({ data }) => {
 
   return (
     <div>
-    <div className="h-full bg-[#071226] p-6 rounded-2xl border border-[#162033]">
+    <div className="h-full card-base p-6">
 
       {/* Header */}
       <div className="mb-4">
-        <h3 className="text-white font-semibold text-lg">
-          Monthly Cash Flow
-        </h3>
-        <p className="text-gray-400 text-sm">
-          Income vs Expense trend
-        </p>
+        <h3 className="font-semibold text-lg text-foreground">Monthly Cash Flow</h3>
+        <p className="text-muted text-sm">Income vs Expense trend</p>
       </div>
 
       <ResponsiveContainer width="100%" height={260}>

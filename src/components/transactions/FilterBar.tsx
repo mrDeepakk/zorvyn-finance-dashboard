@@ -25,13 +25,13 @@ const FilterBar: React.FC = () => {
 
       {/* TYPE */}
       <div>
-        <label className="text-xs text-gray-400 mb-1 block">TYPE</label>
+        <label className="text-xs text-muted mb-1 block">TYPE</label>
         <select
           value={filters.type}
           onChange={(e) =>
             setFilters({ ...filters, type: e.target.value as any })
           }
-          className="w-full bg-[#0f172a] border border-white/10 rounded-xl px-3 py-2 text-sm focus:outline-none"
+          className="w-full input-glass rounded-xl px-3 py-2 text-sm focus:outline-none"
         >
           <option value="all">All Types</option>
           <option value="income">Income</option>
@@ -41,13 +41,13 @@ const FilterBar: React.FC = () => {
 
       {/* CATEGORY */}
       <div>
-        <label className="text-xs text-gray-400 mb-1 block">CATEGORY</label>
+        <label className="text-xs text-muted mb-1 block">CATEGORY</label>
         <select
           value={filters.category}
           onChange={(e) =>
             setFilters({ ...filters, category: e.target.value as Category })
           }
-          className="w-full bg-[#0f172a] border border-white/10 rounded-xl px-3 py-2 text-sm focus:outline-none"
+          className="w-full input-glass rounded-xl px-3 py-2 text-sm focus:outline-none"
         >
           {categories.map((c) => (
             <option key={c} value={c}>
@@ -59,27 +59,27 @@ const FilterBar: React.FC = () => {
 
       {/* FROM DATE */}
       <div>
-        <label className="text-xs text-gray-400 mb-1 block">FROM DATE</label>
+        <label className="text-xs text-muted mb-1 block">FROM DATE</label>
         <input
           type="date"
           value={filters.from || ""}
           onChange={(e) =>
             setFilters({ ...filters, from: e.target.value })
           }
-          className="w-full bg-[#0f172a] border border-white/10 rounded-xl px-3 py-2 text-sm focus:outline-none"
+          className="w-full input-glass rounded-xl px-3 py-2 text-sm focus:outline-none"
         />
       </div>
 
       {/* TO DATE */}
       <div>
-        <label className="text-xs text-gray-400 mb-1 block">TO DATE</label>
+        <label className="text-xs text-muted mb-1 block">TO DATE</label>
         <input
           type="date"
           value={filters.to || ""}
           onChange={(e) =>
             setFilters({ ...filters, to: e.target.value })
           }
-          className="w-full bg-[#0f172a] border border-white/10 rounded-xl px-3 py-2 text-sm focus:outline-none"
+          className="w-full input-glass rounded-xl px-3 py-2 text-sm focus:outline-none"
         />
       </div>
     </div>

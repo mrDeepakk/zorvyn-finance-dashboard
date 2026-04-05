@@ -84,10 +84,8 @@ const isFilterActive =
       {/* HEADER */}
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-lg font-semibold">Transactions</h3>
-          <div className="text-sm text-gray-400">
-            Browse, filter and manage your records
-          </div>
+          <h3 className="text-lg font-semibold text-foreground">Transactions</h3>
+            <div className="text-sm text-muted">Browse, filter and manage your records</div>
         </div>
  
 
@@ -96,22 +94,16 @@ const isFilterActive =
           {/* Export Button */}
           <button
             onClick={() => exportCSV(transactions)}
-            className="
-              cursor-pointer
-              flex items-center gap-2 
-              px-4 py-2 rounded-full 
-              border border-purple-500/40 
-              text-gray-200 text-sm font-medium
-              hover:bg-purple-500/10 
-              transition-all duration-200
-            "
+            className={
+              `cursor-pointer flex items-center gap-2 px-4 py-2 rounded-full border border-purple-500/40 text-sm font-medium transition-all duration-200 text-muted`
+            }
           >
             <ArrowDownToLine size={16} />
             Export CSV
           </button>
 
           {/* Add Button */}
-          {role === "admin" && (
+          {role.toLocaleLowerCase() === "admin" && (
             <button
               onClick={() => {
                 setEditData(null);
@@ -121,7 +113,7 @@ const isFilterActive =
                 cursor-pointer
                 flex items-center gap-2 
                 px-4 py-2 rounded-full 
-                text-white text-sm font-medium
+               text-sm font-medium
                 bg-gradient-to-r from-violet-600 to-purple-500
                 shadow-[0_0_20px_rgba(139,92,246,0.5)]
                 hover:scale-105 hover:shadow-[0_0_25px_rgba(139,92,246,0.7)]
@@ -146,7 +138,7 @@ const isFilterActive =
       />
 
       {/* 🔥 SEARCH + ACTION BAR */}
-      <div className="bg-[#071226] p-4 rounded-xl border border-[#162033] mb-4">
+      <div className="input-glass p-4 rounded-xl border-soft mb-4">
 
         <div className="flex items-center gap-3">
 
@@ -166,8 +158,8 @@ const isFilterActive =
             onClick={() => setShowFilters(!showFilters)}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg transition ${
               showFilters
-                ? "bg-purple-600 text-white"
-                : "bg-white/5 text-gray-300 hover:bg-white/10"
+                ? "bg-purple-600"
+                : "bg-glass text-muted hover-glass"
             }`}
           >
             <SlidersHorizontal size={16} />
@@ -182,7 +174,7 @@ const isFilterActive =
                 sortDir: filters.sortDir === "asc" ? "desc" : "asc",
               })
             }
-            className="p-2 rounded-lg bg-white/5 hover:bg-white/10"
+            className="p-2 rounded-lg bg-glass hover-glass"
           >
             <ArrowUpDown size={16} />
           </button>
@@ -210,9 +202,7 @@ const isFilterActive =
       {/* LIST */}
       <div>
         {filtered.length === 0 && (
-          <div className="p-6 text-center text-gray-500">
-            No transactions found
-          </div>
+          <div className="p-6 text-center text-muted">No transactions found</div>
         )}
 
         {filtered.map((tx) => (

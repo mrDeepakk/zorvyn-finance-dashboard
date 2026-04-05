@@ -27,10 +27,10 @@ const TopCategories: React.FC<{ data: Transaction[] }> = ({ data }) => {
   const max = categories[0]?.amount || 1;
 
   return (
-    <div className="h-full bg-[#071226] p-5 rounded-2xl border border-[#162033]">
+    <div className="h-full card-base p-5 rounded-2xl">
       
       {/* Header */}
-      <h3 className="text-white font-semibold text-lg mb-4">
+      <h3 className="font-semibold text-lg mb-4 text-foreground">
         Top Spending Categories
       </h3>
 
@@ -43,10 +43,7 @@ const TopCategories: React.FC<{ data: Transaction[] }> = ({ data }) => {
             <div
                 key={i}
                 style={{ animationDelay: `${i * 80}ms` }}
-                className="group p-3 rounded-xl transition-all duration-300 
-                            hover:bg-white/5 hover:scale-[1.01]
-                            animate-[fadeIn_0.5s_ease_forwards]
-                            border-b border-white/5 last:border-none"
+                className="group p-3 rounded-xl transition-all duration-300 hover:brightness-105 hover:scale-[1.01] animate-[fadeIn_0.5s_ease_forwards] border-b border-white/5 last:border-none"
                 >
                 {/* Top Row */}
                 <div className="flex justify-between items-center mb-2">
@@ -56,8 +53,8 @@ const TopCategories: React.FC<{ data: Transaction[] }> = ({ data }) => {
                    
 
                     {/* Category + Top Badge */}
-                    <div className="flex items-center gap-2">
-                        <span className="text-gray-200 font-medium group-hover:text-white transition">
+                    <div className="text-foreground flex items-center gap-2">
+                          <span className="font-medium group-hover:text-foreground transition">
                         {item.category}
                         </span>
 
@@ -70,7 +67,7 @@ const TopCategories: React.FC<{ data: Transaction[] }> = ({ data }) => {
                     </div>
 
                     {/* Amount */}
-                    <span className="text-gray-400 font-medium group-hover:text-white transition">
+                    <span className="text-muted font-medium group-hover:text-foreground transition">
                     ₹{item.amount.toLocaleString()}
                     </span>
                 </div>
@@ -78,16 +75,14 @@ const TopCategories: React.FC<{ data: Transaction[] }> = ({ data }) => {
                 {/* Progress */}
                 <div className="flex items-center gap-3">
                     
-                    <div className="relative flex-1 h-2.5 bg-white/10 rounded-full overflow-hidden">
+                    <div className="relative flex-1 h-2.5 rounded-full overflow-hidden" style={{ background: 'var(--glass-hover)'}}>
                     
                     {/* Fill */}
                     <div
                         className="h-full rounded-full transition-all duration-700 ease-out"
                         style={{
                         width: `${percent}%`,
-                        background: `linear-gradient(90deg, ${
-                            COLORS[i % COLORS.length]
-                        }, rgba(255,255,255,0.5))`,
+                        background: `linear-gradient(90deg, ${COLORS[i % COLORS.length]}, ${COLORS[i % COLORS.length]}80)`,
                         }}
                     />
 

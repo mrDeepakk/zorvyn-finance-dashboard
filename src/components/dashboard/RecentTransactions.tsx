@@ -12,14 +12,14 @@ const RecentTransactions: React.FC = () => {
     .slice(0, 5);
 
   return (
-    <div className="h-full bg-[#071226] p-5 rounded-2xl border border-[#162033]">
+    <div className="h-full card-base p-5 rounded-2xl">
 
       {/* Header */}
       <div className="flex justify-between items-center mb-4">
-        <h3 className="text-white font-semibold text-lg">
+        <h3 className="font-semibold text-lg text-foreground">
           Recent Transactions
         </h3>
-        <span className="text-xs text-gray-400">
+        <span className="text-xs text-muted">
           Last 5
         </span>
       </div>
@@ -32,7 +32,7 @@ const RecentTransactions: React.FC = () => {
           return (
             <div
               key={t.id}
-              className="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition"
+              className="flex items-center justify-between p-3 rounded-xl input-glass hover:brightness-105 transition"
             >
               {/* Left */}
               <div className="flex items-center gap-3">
@@ -50,10 +50,10 @@ const RecentTransactions: React.FC = () => {
 
                 {/* Info */}
                 <div>
-                  <p className="text-white text-sm font-medium ">
+                  <p className="text-sm font-medium">
                     {t.title}
                   </p>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-muted">
                     {t.category} •{" "}
                     {new Date(t.date).toLocaleDateString()}
                   </p>
@@ -74,9 +74,7 @@ const RecentTransactions: React.FC = () => {
 
         {/* Empty state */}
         {recent.length === 0 && (
-          <p className="text-center text-gray-500 text-sm py-4">
-            No recent transactions
-          </p>
+          <p className="text-center text-muted text-sm py-4">No recent transactions</p>
         )}
       </div>
     </div>

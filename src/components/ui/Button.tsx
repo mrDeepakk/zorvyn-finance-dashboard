@@ -5,7 +5,7 @@ interface Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const Button: React.FC<Props> = ({ children, className = '', ...rest }) => (
-  <button {...rest} className={`px-4 py-2 rounded-md bg-gradient-to-r from-violet-600 to-pink-500 text-white shadow-md ${className}`}>
+  <button {...rest} className={`px-4 py-2 rounded-md bg-gradient-to-r from-violet-600 to-pink-500 shadow-md ${className}`}>
     {children}
   </button>
 );

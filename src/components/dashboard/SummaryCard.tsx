@@ -57,16 +57,16 @@ const SummaryCard: React.FC<Props> = ({
 
         {/* LEFT */}
         <div className="min-w-0 flex-1">
-          <p className="text-xs sm:text-sm text-gray-400 whitespace-nowrap">
+          <p className="text-xs sm:text-sm text-muted whitespace-nowrap">
             {title}
           </p>
 
-          <h2 className="text-lg sm:text-xl font-bold mt-1 text-white whitespace-nowrap ">
+          <h2 className="text-lg sm:text-xl font-bold mt-1 text-foreground whitespace-nowrap ">
             {value}
           </h2>
 
           {subtitle && (
-            <p className="text-[11px] sm:text-xs text-gray-500 mt-1 whitespace-nowrap">
+            <p className="text-[11px] sm:text-xs text-muted mt-1 whitespace-nowrap">
               {subtitle}
             </p>
           )}

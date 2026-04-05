@@ -60,45 +60,38 @@ const TransactionModal: React.FC<{
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
 
-      <div className="bg-[#0f172a] p-6 rounded-2xl w-[400px] border border-white/10">
+      <div className="card-base p-6 rounded-2xl w-[400px] border-soft">
 
         <div className="justify-between items-center mb-4 flex">
-          <h2 className="text-lg font-semibold mb-4 text-white">
+          <h2 className="text-lg font-semibold mb-4 text-foreground">
             {editData ? "Edit Transaction" : "Add Transaction"}
           </h2>
-          <X className="cursor-pointer mb-1" size={20} onClick={onClose} />
+          <X className="cursor-pointer mb-1 text-foreground" size={20} onClick={onClose} />
         </div>
 
         {/* Type */}
-        <div className="flex gap-2 mb-4">
+        <div className="flex gap-2 mb-4 text-foreground">
           <button
             onClick={() => setForm({ ...form, type: "expense" })}
-            className={`flex-1 p-2 rounded-lg ${
-              form.type === "expense"
-                ? "bg-red-500/20 text-red-400"
-                : "bg-white/5"
-            }`}
+            className={`flex-1 p-2 rounded-lg ${form.type === "expense" ? "bg-red-500/20 text-red-400" : ""}`}
+            style={form.type === "expense" ? {} : { background: 'var(--glass)' }}
           >
             Expense
           </button>
           <button
             onClick={() => setForm({ ...form, type: "income" })}
-            className={`flex-1 p-2 rounded-lg ${
-              form.type === "income"
-                ? "bg-green-500/20 text-green-400"
-                : "bg-white/5"
-            }`}
+            className={`flex-1 p-2 rounded-lg ${form.type === "income" ? "bg-green-500/20 text-green-400" : ""}`}
+            style={form.type === "income" ? {} : { background: 'var(--glass)' }}
           >
             Income
           </button>
         </div>
-
         {/* Inputs */}
         <input
           placeholder="Description"
           value={form.title}
           onChange={(e) => setForm({ ...form, title: e.target.value })}
-          className="w-full mb-3 p-2 rounded bg-white/5"
+          className="w-full mb-3 p-2 rounded input-glass"
         />
 
         <input
@@ -112,20 +105,20 @@ const TransactionModal: React.FC<{
               amount: val === "" ? 0 : Number(val),
             });
           }}
-          className="w-full mb-3 p-2 rounded bg-white/5"
+          className="w-full mb-3 p-2 rounded input-glass"
         />
 
         <input
           type="date"
           value={form.date}
           onChange={(e) => setForm({ ...form, date: e.target.value })}
-          className="w-full mb-3 p-2 rounded bg-white/5"
+          className="w-full mb-3 p-2 rounded input-glass"
         />
 
         <select
           value={form.category}
           onChange={(e) => setForm({ ...form, category: e.target.value as Category })}
-          className="w-full mb-4 p-2 rounded bg-[#0f172a] appearance-none border border-white/10"
+          className="w-full mb-4 p-2 rounded input-glass appearance-none"
         >
           <option>Food & Dining</option>
           <option>Salary</option>
@@ -145,14 +138,14 @@ const TransactionModal: React.FC<{
         <div className="flex gap-3">
           <button
             onClick={onClose}
-            className="flex-1 border border-white/10 rounded-lg p-2 cursor-pointer"
+            className="flex-1 border-soft rounded-lg p-2 cursor-pointer text-foreground hover:bg-glass transition"
           >
             Cancel
           </button>
 
           <button
             onClick={handleSubmit}
-            className="flex-1 rounded-lg p-2 text-white font-medium  bg-gradient-to-r from-violet-600 to-purple-500 shadow-[0_0_20px_rgba(139,92,246,0.5)] hover:scale-105 hover:shadow-[0_0_25px_rgba(139,92,246,0.7)] transition-all duration-200 cursor-pointer"
+            className="flex-1 rounded-lg p-2 font-medium  bg-gradient-to-r from-violet-600 to-purple-500 shadow-[0_0_20px_rgba(139,92,246,0.5)] hover:scale-105 hover:shadow-[0_0_25px_rgba(139,92,246,0.7)] transition-all duration-200 cursor-pointer"
           >
             {editData ? "Update" : "Add"}
           </button>
